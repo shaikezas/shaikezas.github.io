@@ -145,6 +145,10 @@
   .dup { grid-column: 5 / 8; }
   .steps { display: grid; gap: 10px; margin-top: 22px; }
   .steps .node { height: auto; }
+  .steps.two { grid-template-columns: 1fr 1fr; }
+  .flow.line { grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; grid-template-rows: auto; align-items: stretch; }
+  .flow.line .arr { align-self: center; }
+  .work .tech { margin-top: 24px; }
   .screen { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 4vw, 52px); align-items: center; }
   .demo { border-radius: 16px; background: rgba(8,13,26,.72); border: 1px solid var(--line); padding: 20px; }
   .demo .bar { display: flex; gap: 12px; align-items: center; min-height: 74px; border: 1px solid rgba(95,216,238,.45); border-radius: 12px; padding: 12px 16px; color: var(--white); }
@@ -223,7 +227,8 @@
     .nav ul { display: none; position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px clamp(20px, 5vw, 48px) 20px; background: rgba(8,13,26,.98); border-bottom: 1px solid var(--line); }
     .nav.open ul { display: flex; }
     .nav ul a { display: block; padding: 13px 0; font-size: 1.05rem; }
-    .flow { display: grid; grid-template-columns: 1fr; row-gap: 8px; }
+    .flow, .flow.line { grid-template-columns: 1fr; row-gap: 8px; }
+    .steps.two { grid-template-columns: 1fr; }
     .flow > * { grid-row: auto; grid-column: auto; height: auto; }
     .arr { transform: rotate(90deg); line-height: 1; }
     .arr.alt { transform: none; font-size: 0; }
@@ -357,21 +362,27 @@
         </div>
       </article>
 
-      <article class="card glow reveal">
-        <p class="kind">Data-quality agent</p>
+      <article class="card glow wide reveal">
+        <p class="kind">Data-quality agent with human approval</p>
         <h3 class="code">yf-dq-ai-agent</h3>
-        <p class="d">Reads Jira tickets, validates the issue and pinpoints its source. Also takes requests from the triage agent.</p>
-        <div class="steps">
-          <div class="node"><b>Vendor-side issue</b>Emails the vendor</div>
-          <div class="node"><b>Internal issue</b>Debugs it and suggests fixes</div>
+        <p class="d">Reads data-quality tickets, validates the issue and pinpoints its source, using team runbooks written as agent skills. Also takes requests from the triage agent.</p>
+        <div class="flow line">
+          <div class="node"><b>Investigates</b>Read-only checks confirm the issue is real</div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="node"><b>Finds the source</b>Debugs internal issues and suggests a fix, or drafts an email to the vendor</div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="node"><b>Person approves</b>Findings arrive in Slack to approve or reject</div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="node"><b>Updates and rechecks</b>Records findings on the ticket and rechecks the data after a refresh</div>
         </div>
+        <p class="tech">Claude Agent SDK, Python, agent skills, Slack, AWS Lambda, SQS, EventBridge, S3, Terraform</p>
       </article>
 
-      <article class="card glow reveal">
+      <article class="card glow wide reveal">
         <p class="kind">Proactive data-alert agent</p>
         <h3 class="code">yf-aida</h3>
         <p class="d">Gets ahead of data problems instead of waiting for a report.</p>
-        <div class="steps">
+        <div class="steps two">
           <div class="node"><b>Anticipates</b>Looks ahead for data issues on the website</div>
           <div class="node"><b>Alerts</b>Notifies the team proactively</div>
         </div>
@@ -391,9 +402,19 @@
       </article>
 
       <article class="card glow wide reveal">
-        <p class="kind">Data platform</p>
+        <p class="kind">Event-driven data platform on AWS</p>
         <h3>SEC data harvesting system</h3>
-        <p class="d">A large-scale system built from scratch that extracts financial information for all companies from the SEC.</p>
+        <p class="d">A large-scale system built from scratch that turns public SEC filings into structured financial data for all companies.</p>
+        <div class="flow line">
+          <div class="node"><b>Detects filings</b>Watches public SEC feeds, with a daily catch-up for anything missed</div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="node"><b>Downloads</b>Queues each filing and stores the original files</div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="node"><b>Extracts</b>Separate parsers for annual and quarterly reports, insider transactions and fund holdings</div>
+          <div class="arr" aria-hidden="true">→</div>
+          <div class="node"><b>Validates and publishes</b>Data checked by operations, then sent to downstream systems and dashboards</div>
+        </div>
+        <p class="tech">AWS Lambda, SQS, EventBridge, S3, RDS (MySQL), Glue, QuickSight</p>
       </article>
     </div>
   </div>
@@ -533,7 +554,7 @@
   <div class="wrap reveal">
     <div class="grid2">
       <article class="card glow edu"><h3>Education</h3><ul><li><b>Master of Computer Applications (MCA)</b><span>Osmania University, 2002 – 2005</span></li></ul></article>
-      <article class="card glow edu"><h3>Certifications</h3><ul><li><b>Sun Certified Java Programmer (SCJP)</b></li><li><b>SAFe 4 Practitioner (SP)</b></li></ul></article>
+      <article class="card glow edu"><h3>Certifications</h3><ul><li><b>Generative AI for Everyone</b><span>DeepLearning.AI and Coursera</span></li><li><b>Sun Certified Java Programmer (SCJP)</b></li><li><b>SAFe 4 Practitioner (SP)</b></li></ul></article>
     </div>
   </div>
 </section>
